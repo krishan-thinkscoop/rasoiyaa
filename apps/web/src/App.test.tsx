@@ -17,8 +17,8 @@ describe('App', () => {
 
   it('renders the branded home page', async () => {
     render(<MemoryRouter><StoreProvider><App /></StoreProvider></MemoryRouter>);
-    expect(await screen.findByText(/ACHAR · LADOO · MASALE/)).toBeInTheDocument();
-    expect(screen.getByText('BEST SELLERS')).toBeInTheDocument();
+    expect(await screen.findByText(/RECIPES INHERITED/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The jars and boxes people return for' })).toBeInTheDocument();
   });
 
   it('keeps selected variants as separate cart lines', () => {
@@ -35,18 +35,18 @@ describe('App', () => {
     const select = screen.getByLabelText('Variant for Test Ladoo');
     fireEvent.click(select);
     fireEvent.click(screen.getByRole('option', { name: '500gm' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add to bag' }));
     const cart = container.querySelector('.drawer') as HTMLElement;
     expect(within(cart).getByText('500gm')).toBeInTheDocument();
     fireEvent.click(select);
     fireEvent.click(screen.getByRole('option', { name: '250gm' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add to bag' }));
     expect(within(cart).getByText('250gm')).toBeInTheDocument();
-    expect(within(cart).getByRole('heading', { name: 'Your cart (2)' })).toBeInTheDocument();
+    expect(within(cart).getByRole('heading', { name: '2 items' })).toBeInTheDocument();
     for (let attempt = 0; attempt < 25; attempt += 1) {
-      fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Add to bag' }));
     }
-    expect(within(cart).getByRole('heading', { name: 'Your cart (21)' })).toBeInTheDocument();
+    expect(within(cart).getByRole('heading', { name: '21 items' })).toBeInTheDocument();
     expect(within(cart).getByRole('button', { name: /Maximum quantity reached/ })).toBeDisabled();
   });
 

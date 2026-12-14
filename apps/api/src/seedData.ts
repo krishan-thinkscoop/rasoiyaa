@@ -4,18 +4,10 @@ type SeedProduct = {
   rating?: number; reviewsCount?: number;
 };
 
-const brandedPhotos: Record<string, string[]> = {
-  Achar: ['/assets/products/achar-hero.webp', '/assets/products/achar-serving.webp'],
-  'Homemade Sweets': ['/assets/products/sweets-hero.webp', '/assets/products/sweets-serving.webp'],
-  Masala: ['/assets/products/masala-hero.webp', '/assets/products/masala-serving.webp'],
-  Snacks: ['/assets/products/snacks-hero.webp', '/assets/products/hamper-hero.webp'],
-  Combos: ['/assets/products/hamper-hero.webp', '/assets/products/achar-serving.webp', '/assets/products/sweets-serving.webp'],
-  'Gift Hampers': ['/assets/products/hamper-hero.webp', '/assets/products/sweets-serving.webp', '/assets/products/masala-serving.webp'],
-  Extras: ['/assets/products/hamper-hero.webp', '/assets/products/snacks-hero.webp']
-};
 const p = (title: string, slug: string, price: number, _legacyImage: string, category = 'Achar', available = true, options: SeedProduct['options'] = [{ name: 'Pack Of', values: ['Pack of 1', 'Pack of 2', 'Pack of 3'] }]): SeedProduct => {
-  const images = brandedPhotos[category] ?? brandedPhotos.Achar!;
-  return { title, slug, price, image: images[0]!, images, category, available, options };
+  const image = `/assets/products/shoots/${slug}.webp`;
+  const images = [image, `/assets/products/shoots/${slug}-detail.webp`];
+  return { title, slug, price, image, images, category, available, options };
 };
 
 export const seedProducts: SeedProduct[] = [
