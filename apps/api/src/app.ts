@@ -19,6 +19,8 @@ const authSchema = z.object({ email: z.string().email().max(160), password: z.st
 const addressSchema = z.object({ fullName:z.string().min(2), phone:z.string().regex(/^[6-9]\d{9}$/), line1:z.string().min(5), line2:z.string().optional().default(''), city:z.string().min(2), state:z.string().min(2), pincode:z.string().regex(/^\d{6}$/), country:z.string().default('India') });
 const orderSchema = z.object({ email:z.string().email(), address:addressSchema, lines:z.array(z.object({ productId:z.string(), quantity:z.number().int().min(1).max(20), variantTitle:z.string().max(120).optional() })).min(1).max(50), coupon:z.string().max(30).optional() });
 const settingsSchema = z.object({ announcement:z.string().min(3).max(300),heroEyebrow:z.string().min(2).max(100),heroTitle:z.string().min(2).max(100),heroSubtitle:z.string().min(2).max(180),storyTitle:z.string().min(2).max(180),storyBody:z.string().min(10).max(1000),supportPhone:z.string().min(8).max(20),supportEmail:z.string().email(),address:z.string().min(3).max(200),freeShippingThreshold:z.number().min(0),shippingFee:z.number().min(0),discountTwo:z.number().min(0).max(100),discountThree:z.number().min(0).max(100),codMinimum:z.number().min(0),storeEnabled:z.boolean(),maintenanceMessage:z.string().min(3).max(300) });
+const escapeRegex = (value:string) => value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const writeLimiter = rateLimit({ windowMs: 60 * 60_000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false });
 
 export function createApp() {
   const app = express();
@@ -30,7 +32,7 @@ export function createApp() {
   app.use(cookieParser());
   app.use(morgan(process.env.NODE_ENV === 'test' ? 'tiny' : 'dev'));
   app.use('/api',(_req,res,next)=>{res.set('Cache-Control','no-store');next();});
-  app.use('/api/auth', rateLimit({ windowMs: 15 * 60_000, limit: 100, standardHeaders: 'draft-7', legacyHeaders: false }));
+  app.use('/api/auth', rateLimit({ windowMs: 15 * 60_000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false }));
 
   app.get('/api/health', (_req,res) => res.json({ ok:true, service:'rasoiyaa-api' }));
   app.get('/api/config', (_req,res) => res.json({ googleOAuthEnabled: Boolean(config.googleClientId && config.googleClientSecret) }));
@@ -44,7 +46,7 @@ export function createApp() {
       if (req.query.collection) filter.collections = req.query.collection;
       if (req.query.flavor) filter.flavors = req.query.flavor;
       if (req.query.available === 'true') filter.available = true;
-      if (req.query.q) filter.$or = [{title:{$regex:String(req.query.q),$options:'i'}},{description:{$regex:String(req.query.q),$options:'i'}},{category:{$regex:String(req.query.q),$options:'i'}}];
+      if (req.query.q) { const query=escapeRegex(String(req.query.q).slice(0,80)); filter.$or = [{title:{$regex:query,$options:'i'}},{description:{$regex:query,$options:'i'}},{category:{$regex:query,$options:'i'}}]; }
       const sort = req.query.sort === 'price-asc' ? {price:1} : req.query.sort === 'price-desc' ? {price:-1} : req.query.sort === 'title' ? {title:1} : {createdAt:-1};
       const [items,total] = await Promise.all([Product.find(filter).sort(sort as any).skip((page-1)*limit).limit(limit).lean(), Product.countDocuments(filter)]);
       res.json({ items,total,page,pages:Math.ceil(total/limit) });
@@ -84,7 +86,7 @@ export function createApp() {
     app.get('/api/auth/google/callback',passport.authenticate('google',{session:false,failureRedirect:`${config.clientUrl}/login?error=oauth`}),async(req,res)=>{await issueSession(req.user,res);res.redirect(`${config.clientUrl}/auth/callback`);});
   }
 
-  app.post('/api/orders',optionalAuth,async(req,res,next)=>{try{
+  app.post('/api/orders',writeLimiter,optionalAuth,async(req,res,next)=>{try{
     const body=orderSchema.parse(req.body); const ids=body.lines.map(l=>l.productId); const products=await Product.find({_id:{$in:ids},available:true});
     if(products.length!==new Set(ids).size) return res.status(400).json({message:'One or more products are unavailable'});
     const lines=body.lines.map(line=>{const product=products.find(p=>String(p._id)===line.productId)!;return {product:product._id,title:product.title,image:product.image,variantTitle:line.variantTitle||'Default',price:product.price,quantity:line.quantity};});
@@ -98,7 +100,7 @@ export function createApp() {
   app.post('/api/orders/:id/cancel',requireAuth,async(req,res,next)=>{try{const order=await Order.findOne({_id:req.params.id,user:req.auth!.sub});if(!order)return res.status(404).json({message:'Order not found'});if(!['placed','confirmed'].includes(order.status))return res.status(409).json({message:'This order is already being prepared and cannot be cancelled online'});order.status='cancelled';await order.save();res.json(order);}catch(e){next(e);}});
   app.get('/api/account/support-requests',requireAuth,async(req,res,next)=>{try{res.json(await SupportRequest.find({user:req.auth!.sub}).sort({createdAt:-1}).lean());}catch(e){next(e);}});
   app.post('/api/orders/:id/support',requireAuth,rateLimit({windowMs:60*60_000,limit:10,standardHeaders:'draft-7',legacyHeaders:false}),async(req,res,next)=>{try{const body=z.object({category:z.enum(['order_status','damaged','incorrect','return','other']),message:z.string().trim().min(10).max(800)}).parse(req.body);const [order,user]=await Promise.all([Order.findOne({_id:req.params.id,user:req.auth!.sub}).lean(),User.findById(req.auth!.sub).select('name email').lean()]);if(!order)return res.status(404).json({message:'Order not found'});if(!user)return res.status(404).json({message:'Account not found'});const duplicate=await SupportRequest.exists({order:order._id,user:user._id,category:body.category,status:{$ne:'resolved'}});if(duplicate)return res.status(409).json({message:'You already have an active request for this issue'});res.status(201).json(await SupportRequest.create({order:order._id,orderNumber:String(order.orderNumber||'Order'),user:user._id,customerName:String(user.name||'Customer'),customerEmail:String(user.email||order.email||'unknown@rasoiyaa.in'),...body}));}catch(e){next(e);}});
-  app.post('/api/newsletter',async(req,res,next)=>{try{const email=z.string().email().parse(req.body.email);await Subscriber.updateOne({email},{$setOnInsert:{email}},{upsert:true});res.status(201).json({message:'Welcome to the Rasoiyaa family!'});}catch(e){next(e);}});
+  app.post('/api/newsletter',writeLimiter,async(req,res,next)=>{try{const email=z.string().email().parse(req.body.email);await Subscriber.updateOne({email},{$setOnInsert:{email}},{upsert:true});res.status(201).json({message:'Welcome to the Rasoiyaa family!'});}catch(e){next(e);}});
 
   app.get('/api/admin/orders',requireAdmin,async(_req,res)=>res.json(await Order.find().sort({createdAt:-1}).limit(200).lean()));
   app.patch('/api/admin/orders/:id',requireAdmin,async(req,res,next)=>{try{const status=z.enum(['placed','confirmed','packed','shipped','delivered','cancelled']).parse(req.body.status);res.json(await Order.findByIdAndUpdate(req.params.id,{status},{returnDocument:'after'}));}catch(e){next(e);}});
