@@ -5,13 +5,13 @@ type SeedProduct = {
 };
 
 const brandedPhotos: Record<string, string[]> = {
-  Achar: ['/assets/products/achar-hero.png', '/assets/products/achar-serving.png'],
-  'Homemade Sweets': ['/assets/products/sweets-hero.png', '/assets/products/sweets-serving.png'],
-  Masala: ['/assets/products/masala-hero.png', '/assets/products/masala-serving.png'],
-  Snacks: ['/assets/products/snacks-hero.png', '/assets/products/hamper-hero.png'],
-  Combos: ['/assets/products/hamper-hero.png', '/assets/products/achar-serving.png', '/assets/products/sweets-serving.png'],
-  'Gift Hampers': ['/assets/products/hamper-hero.png', '/assets/products/sweets-serving.png', '/assets/products/masala-serving.png'],
-  Extras: ['/assets/products/hamper-hero.png', '/assets/products/snacks-hero.png']
+  Achar: ['/assets/products/achar-hero.webp', '/assets/products/achar-serving.webp'],
+  'Homemade Sweets': ['/assets/products/sweets-hero.webp', '/assets/products/sweets-serving.webp'],
+  Masala: ['/assets/products/masala-hero.webp', '/assets/products/masala-serving.webp'],
+  Snacks: ['/assets/products/snacks-hero.webp', '/assets/products/hamper-hero.webp'],
+  Combos: ['/assets/products/hamper-hero.webp', '/assets/products/achar-serving.webp', '/assets/products/sweets-serving.webp'],
+  'Gift Hampers': ['/assets/products/hamper-hero.webp', '/assets/products/sweets-serving.webp', '/assets/products/masala-serving.webp'],
+  Extras: ['/assets/products/hamper-hero.webp', '/assets/products/snacks-hero.webp']
 };
 const p = (title: string, slug: string, price: number, _legacyImage: string, category = 'Achar', available = true, options: SeedProduct['options'] = [{ name: 'Pack Of', values: ['Pack of 1', 'Pack of 2', 'Pack of 3'] }]): SeedProduct => {
   const images = brandedPhotos[category] ?? brandedPhotos.Achar!;
