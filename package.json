@@ -1,0 +1,16 @@
+{
+  "name": "rasoiyaa",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w @rasoiyaa/api\" \"npm run dev -w @rasoiyaa/web\"",
+    "build": "npm run build -w @rasoiyaa/api && npm run build -w @rasoiyaa/web",
+    "test": "npm run test -w @rasoiyaa/api && npm run test -w @rasoiyaa/web",
+    "seed": "npm run seed -w @rasoiyaa/api",
+    "start": "npm run start -w @rasoiyaa/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

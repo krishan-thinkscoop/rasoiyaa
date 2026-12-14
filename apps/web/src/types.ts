@@ -1,0 +1,10 @@
+export type Option={name:string;values:string[]};
+export type Product={_id:string;title:string;slug:string;subtitle:string;description:string;price:number;compareAt:number;image:string;images:string[];category:string;collections:string[];flavors:string[];features:string[];rating:number;reviewsCount:number;available:boolean;options:Option[];variants:{_id:string;title:string;price:number;stock:number}[]};
+export type CartLine={product:Product;quantity:number;variantTitle:string};
+export type Address={fullName:string;phone:string;line1:string;line2:string;city:string;state:string;pincode:string;country:string};
+export type User={id:string;name:string;email:string;role:'customer'|'admin'|'superadmin';phone?:string;defaultAddress?:Address|null;favourites?:string[];notificationPreferences?:{orderUpdates:boolean;offers:boolean}};
+export type Order={_id:string;orderNumber:string;subtotal:number;discount:number;shipping:number;total:number;status:'placed'|'confirmed'|'packed'|'shipped'|'delivered'|'cancelled';createdAt:string;address:Address;paymentMethod:'cod';lines:{product:string;title:string;image:string;quantity:number;price:number;variantTitle:string}[]};
+export type StoreSettings={_id?:string;announcement:string;heroEyebrow:string;heroTitle:string;heroSubtitle:string;storyTitle:string;storyBody:string;supportPhone:string;supportEmail:string;address:string;freeShippingThreshold:number;shippingFee:number;discountTwo:number;discountThree:number;codMinimum:number;storeEnabled:boolean;maintenanceMessage:string};
+export type AdminStats={products:number;available:number;orders:number;customers:number;subscribers:number;revenue:number;lowStock:number;statuses:Record<string,number>;monthly:{_id:string;revenue:number;orders:number}[]};
+export type Review={_id:string;customerName:string;rating:number;title:string;body:string;verifiedPurchase:boolean;createdAt:string};
+export type SupportRequest={_id:string;order:string;orderNumber:string;customerName:string;customerEmail:string;category:'order_status'|'damaged'|'incorrect'|'return'|'other';message:string;status:'open'|'in_progress'|'resolved';response:string;createdAt:string;updatedAt:string};
