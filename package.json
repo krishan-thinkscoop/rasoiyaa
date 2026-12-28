@@ -1,16 +1,20 @@
 {
-  "name": "rasoiyaa",
+  "name": "ghar-ke-swaad",
   "private": true,
   "version": "1.0.0",
-  "workspaces": ["apps/*"],
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w @rasoiyaa/api\" \"npm run dev -w @rasoiyaa/web\"",
-    "build": "npm run build -w @rasoiyaa/api && npm run build -w @rasoiyaa/web",
-    "test": "npm run test -w @rasoiyaa/api && npm run test -w @rasoiyaa/web",
-    "seed": "npm run seed -w @rasoiyaa/api",
-    "start": "npm run start -w @rasoiyaa/api"
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w @ghar-ke-swaad/api\" \"npm run dev -w @ghar-ke-swaad/web\"",
+    "build": "npm run build -w @ghar-ke-swaad/api && npm run build -w @ghar-ke-swaad/web",
+    "test": "npm run test -w @ghar-ke-swaad/api && npm run test -w @ghar-ke-swaad/web",
+    "seed": "npm run seed -w @ghar-ke-swaad/api",
+    "seed:local": "npm run seed:local -w @ghar-ke-swaad/api",
+    "start": "npm run start -w @ghar-ke-swaad/api"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "playwright": "^1.66.0"
   }
 }

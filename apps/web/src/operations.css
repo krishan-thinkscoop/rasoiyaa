@@ -1,0 +1,36 @@
+.order-operations-list { border-top: 1px solid var(--line); padding: 18px; display: grid; gap: 16px; max-height: 720px; overflow: auto; }
+.order-operations-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: #fff; }
+.order-operations-card header, .order-operations-card footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.order-operations-card header span { display: grid; }
+.order-operations-card header small { color: var(--muted); margin-top: 4px; }
+.order-operations-card header strong { font-size: 20px; color: var(--maroon); }
+.order-operations-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 15px; margin: 18px 0; }
+.order-operations-grid label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.order-operations-grid input, .order-operations-grid textarea { width: 100%; min-height: 44px; border: 1px solid #d9cec5; border-radius: 8px; padding: 10px 12px; background: #fff; }
+.order-operations-grid textarea { min-height: 74px; resize: vertical; }
+.order-operations-grid .wide { grid-column: 1 / -1; }
+.order-operations-card footer { border-top: 1px solid var(--line); padding-top: 14px; }
+.order-operations-card footer > span { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 14px; }
+.order-operations-card footer svg { width: 17px; }
+.shipment-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; background: #fff8e8; border: 1px solid #ead9bc; border-radius: 12px; padding: 16px; margin: 18px 0; }
+.shipment-card > svg { width: 24px; color: var(--maroon); }
+.shipment-card > div { display: grid; gap: 3px; }
+.shipment-card small { color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+.shipment-card span { color: var(--muted); font-size: 14px; }
+.shipment-card a { display: inline-flex; align-items: center; gap: 6px; color: var(--maroon); font-weight: 700; }
+.shipment-card a svg { width: 16px; }
+.status-history { margin: 20px 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; }
+.status-history h4 { margin: 0 0 12px; font-family: var(--display); font-size: 20px; }
+.status-history > div { display: grid; grid-template-columns: 12px 1fr; gap: 10px; padding: 7px 0; }
+.status-history > div > span { width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #4f75141a; }
+.status-history p { display: grid; gap: 2px; margin: 0; }
+.status-history small { color: var(--muted); }
+@media (max-width: 700px) {
+  .order-operations-list { padding: 10px; }
+  .order-operations-card { padding: 14px; }
+  .order-operations-grid { grid-template-columns: 1fr; }
+  .order-operations-grid .wide { grid-column: 1; }
+  .order-operations-card footer, .shipment-card { align-items: stretch; grid-template-columns: 1fr; }
+  .order-operations-card footer { flex-direction: column; }
+  .order-operations-card footer .button { width: 100%; }
+}

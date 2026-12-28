@@ -1,2 +1,2 @@
-import{createRoot}from'react-dom/client';import{BrowserRouter}from'react-router-dom';import App from './App';import{StoreProvider}from'./store';import'./styles.css';import'./admin.css';import'./customer-redesign.css';
-createRoot(document.getElementById('root')!).render(<BrowserRouter><StoreProvider><App/></StoreProvider></BrowserRouter>);
+import{createRoot}from'react-dom/client';import{BrowserRouter}from'react-router-dom';import App from './App';import{ErrorBoundary}from'./ErrorBoundary';import{StoreProvider}from'./store';import'./styles.css';import'./admin.css';import'./customer-redesign.css';import'./operations.css';import'./refinements.css';
+createRoot(document.getElementById('root')!).render(<ErrorBoundary><BrowserRouter><StoreProvider><App/></StoreProvider></BrowserRouter></ErrorBoundary>);

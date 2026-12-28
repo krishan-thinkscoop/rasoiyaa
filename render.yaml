@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: rasoiyaa
+    name: ghar-ke-swaad
     runtime: node
     plan: free
     region: oregon
@@ -17,11 +17,17 @@ services:
         generateValue: true
       - key: JWT_REFRESH_SECRET
         generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: Ghar ke Swaad <orders@gharkeswaad.in>
       - key: SEED_ADMIN_EMAIL
-        value: admin@rasoiyaa.in
+        value: admin@gharkeswaad.in
       - key: SEED_ADMIN_PASSWORD
         sync: false
       - key: SEED_SUPERADMIN_EMAIL
-        value: superadmin@rasoiyaa.in
+        value: superadmin@gharkeswaad.in
       - key: SEED_SUPERADMIN_PASSWORD
         sync: false

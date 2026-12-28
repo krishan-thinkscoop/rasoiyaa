@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#7b0920"/>
+  <circle cx="32" cy="32" r="25.5" fill="#fff7e8" stroke="#e5ad32" stroke-width="3"/>
+  <path d="M45.5 17.5c-2.8-3-8-1.1-8 3.1 0 4.3 8 8.5 8 8.5s8-4.2 8-8.5c0-4.2-5.2-6.1-8-3.1z" fill="#9b1731"/>
+  <text x="32" y="41" text-anchor="middle" fill="#7b0920" font-family="Georgia,serif" font-size="21" font-weight="700">GkS</text>
+</svg>
