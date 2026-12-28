@@ -265,7 +265,7 @@ main#main-content { min-height: 55vh; overflow: clip; background: var(--bone); }
 .faq p { max-width: 710px; margin-bottom: 0; font-size: 14px; }
 
 .page-head { padding: 95px max(6vw,30px); text-align: left; background: #f0e4d7; }
-.shop-head { position: relative; min-height: 430px; display: flex; align-items: end; overflow: hidden; background: linear-gradient(90deg,#371019f2 0%,#371019c7 38%,#37101955 72%), url('/assets/hero-food-preparation-alt-v1.webp') center 48% / cover; color: white; }
+.shop-head { position: relative; min-height: 430px; display: flex; align-items: end; overflow: hidden; background: linear-gradient(90deg,#371019f2 0%,#371019c7 38%,#37101955 72%), url('/assets/photos/hero.webp') center 48% / cover; color: white; }
 .shop-head > div { position: relative; z-index: 1; max-width: 770px; }
 .shop-head small { color: #f1c86d; font-size: 12px; font-weight: 800; letter-spacing: .2em; }
 .shop-head h1 { max-width: 760px; margin: 12px 0; color: #fff8ee; font: 400 clamp(48px,5vw,72px)/1.02 var(--display); }
